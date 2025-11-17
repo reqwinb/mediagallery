@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Фотографии</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Фотографии</h1>
+        <a href="/">На главную</a>
+        
+        <div class="gallery">
+            {% for image in images %}
+            <div class="gallery-item">
+                <h3>{{ image.title }}</h3>
+                <p>{{ image.description }}</p>
+                <img src="/static/uploads/images/{{ image.filename }}" alt="{{ image.title }}">
+                <form action="/delete_media/{{ image.id }}" method="post">
+                    <button type="submit">Удалить</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
